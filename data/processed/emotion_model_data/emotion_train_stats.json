@@ -1,0 +1,38 @@
+{
+  "train": {
+    "split": "train",
+    "sample_count": 36322,
+    "label_distribution": {
+      "angry": 9642,
+      "happy": 9801,
+      "neutral": 7190,
+      "surprise": 2279,
+      "sad": 5637,
+      "fear": 1773
+    },
+    "avg_text_length": 43.09,
+    "max_text_length": 3168,
+    "source_files": [
+      "评测数据集/train/usual_train.txt",
+      "评测数据集/train/virus_train.txt"
+    ]
+  },
+  "valid": {
+    "split": "valid",
+    "sample_count": 3993,
+    "label_distribution": {
+      "angry": 897,
+      "happy": 1314,
+      "sad": 511,
+      "neutral": 892,
+      "fear": 162,
+      "surprise": 217
+    },
+    "avg_text_length": 44.22,
+    "max_text_length": 1932,
+    "source_files": [
+      "评测数据集/eval（刷榜数据集）/usual_eval_labeled.txt",
+      "评测数据集/eval（刷榜数据集）/virus_eval_labeled.txt"
+    ]
+  }
+}

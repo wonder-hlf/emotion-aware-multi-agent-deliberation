@@ -1,0 +1,130 @@
+{
+  "dataset": "SMP2020-EWECT",
+  "model_name": "models/pretrained/chinese-macbert-large",
+  "model_type": "transformer_sequence_classification",
+  "fine_tuning_method": "full_parameter",
+  "total_parameters": 325528582,
+  "trainable_parameters": 325528582,
+  "trainable_parameter_ratio": 1.0,
+  "resumed_from_checkpoint": "models\\emotion_transformer\\checkpoints\\checkpoint-2151",
+  "train_size": 34402,
+  "validation_size": 3570,
+  "test_size": 7237,
+  "label_distribution": {
+    "angry": 9026,
+    "happy": 9003,
+    "neutral": 6993,
+    "surprise": 2192,
+    "sad": 5497,
+    "fear": 1691
+  },
+  "class_weights": {
+    "neutral": 0.7783,
+    "happy": 0.6859,
+    "angry": 0.6851,
+    "sad": 0.8778,
+    "fear": 1.5827,
+    "surprise": 1.3901
+  },
+  "precision": "bf16",
+  "device": "xpu",
+  "device_name": "Intel(R) Arc(TM) 140V GPU (16GB)",
+  "gradient_checkpointing": true,
+  "preprocessing": {
+    "clean_weibo_text": true,
+    "deduplicate_within_split": true,
+    "exclude_train_overlap_from_primary_eval": true,
+    "deduplication": {
+      "train": {
+        "input_rows": 36322,
+        "output_rows": 34402,
+        "removed_rows": 1920,
+        "conflicting_tie_groups_removed": 108
+      },
+      "valid": {
+        "input_rows": 3993,
+        "output_rows": 3789,
+        "removed_rows": 204,
+        "conflicting_tie_groups_removed": 11
+      },
+      "test": {
+        "input_rows": 7985,
+        "output_rows": 7712,
+        "removed_rows": 273,
+        "conflicting_tie_groups_removed": 9
+      }
+    },
+    "overlap": {
+      "valid_vs_train": {
+        "input_rows": 3789,
+        "output_rows": 3570,
+        "overlap_rows_removed": 219
+      },
+      "test_vs_train": {
+        "input_rows": 7712,
+        "output_rows": 7237,
+        "overlap_rows_removed": 475
+      }
+    }
+  },
+  "training": {
+    "train": [
+      "评测数据集/train/usual_train.txt",
+      "评测数据集/train/virus_train.txt"
+    ],
+    "valid": [
+      "评测数据集/eval（刷榜数据集）/usual_eval_labeled.txt",
+      "评测数据集/eval（刷榜数据集）/virus_eval_labeled.txt"
+    ],
+    "test": [
+      "评测数据集/test（最终评测集）/真实评测集/usual_test_labeled.txt",
+      "评测数据集/test（最终评测集）/真实评测集/virus_test_labeled.txt"
+    ],
+    "model_name": "models/pretrained/chinese-macbert-large",
+    "output_dir": "models/emotion_transformer",
+    "epochs": 5.0,
+    "batch_size": 1,
+    "eval_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 1.5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "lr_scheduler_type": "cosine",
+    "label_smoothing": 0.05,
+    "class_weight_power": 0.5,
+    "max_length": 192,
+    "seed": 42,
+    "device": "xpu",
+    "hf_endpoint": "https://hf-mirror.com",
+    "optim": "adamw_torch",
+    "fp16": false,
+    "bf16": true,
+    "no_gradient_checkpointing": false,
+    "no_auto_resume": false,
+    "allow_cpu": false
+  },
+  "validation": {
+    "validation_loss": 1.1302,
+    "validation_accuracy": 0.7754,
+    "validation_macro_precision": 0.7147,
+    "validation_macro_recall": 0.7235,
+    "validation_macro_f1": 0.718,
+    "validation_weighted_f1": 0.7754,
+    "validation_runtime": 152.4707,
+    "validation_samples_per_second": 23.414,
+    "validation_steps_per_second": 23.414,
+    "epoch": 5.0
+  },
+  "test": {
+    "test_loss": 1.1448,
+    "test_accuracy": 0.7694,
+    "test_macro_precision": 0.7178,
+    "test_macro_recall": 0.7289,
+    "test_macro_f1": 0.723,
+    "test_weighted_f1": 0.7707,
+    "test_runtime": 304.1372,
+    "test_samples_per_second": 23.795,
+    "test_steps_per_second": 23.795,
+    "epoch": 5.0
+  }
+}

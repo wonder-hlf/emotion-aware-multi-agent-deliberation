@@ -1,0 +1,4 @@
+-r requirements.txt
+evaluate>=0.4.0
+bert-score>=0.3.13
+sentence-transformers>=3.0.0

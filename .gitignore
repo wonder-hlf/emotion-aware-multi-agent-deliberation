@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.idea/
+*.log
+
+# Generated model/checkpoint artifacts are reproducible and too large for GitHub.
+models/pretrained/
+models/emotion_transformer/*.safetensors
+models/emotion_transformer/*.bin
+models/emotion_transformer/checkpoints/
+
+outputs/debate_logs/*.json
+outputs/reports/*.md
+outputs/experiments/*.json
